@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "TripInquiry": {
+      "title": "TripInquiry",
+      "description": "A customer trip summary inquiry submitted from the Thefit Holiday trip planner.",
+      "type": "object",
+      "properties": {
+        "inquiryRef": {
+          "type": "string",
+          "description": "Unique human-readable reference code for matching inquiries with WhatsApp messages.",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^TFH-[A-Z0-9]{4,12}$"
+        },
+        "packageId": {
+          "type": "string",
+          "description": "Identifier of the selected holiday package.",
+          "enum": ["manali", "ujjain", "kashmir", "goa"],
+          "maxLength": 32
+        },
+        "packageTitle": {
+          "type": "string",
+          "description": "Display title of the selected holiday package.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "duration": {
+          "type": "string",
+          "description": "Duration label of the package (e.g. 6N / 7D).",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "tierId": {
+          "type": "string",
+          "description": "Selected travel class tier identifier.",
+          "enum": ["sleeper", "3ac", "luxury"],
+          "maxLength": 16
+        },
+        "tierName": {
+          "type": "string",
+          "description": "Display label of the selected travel tier.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "boardingCity": {
+          "type": "string",
+          "description": "Selected departure railway city.",
+          "enum": ["Ambikapur", "Bilaspur", "Raipur"],
+          "maxLength": 32
+        },
+        "travelers": {
+          "type": "number",
+          "description": "Number of travelers (1 to 25)."
+        },
+        "preferredBatch": {
+          "type": "string",
+          "description": "Selected departure batch or custom month.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full name of the traveler submitting the inquiry (PII).",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "description": "Sanitized digits-only mobile or WhatsApp number of the traveler (PII).",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9]{10,15}$"
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Per-person price in INR for the selected tier."
+        },
+        "estimatedTotal": {
+          "type": "number",
+          "description": "Total estimated trip price in INR (unitPrice * travelers)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current follow-up status managed by the trip consultant.",
+          "enum": ["new", "contacted", "confirmed", "archived"],
+          "maxLength": 16
+        },
+        "notes": {
+          "type": "string",
+          "description": "Internal consultant follow-up notes.",
+          "maxLength": 500
+        },
+        "whatsappShared": {
+          "type": "boolean",
+          "description": "Indicates whether the summary has been shared via WhatsApp."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was last updated."
+        }
+      },
+      "required": [
+        "inquiryRef",
+        "packageId",
+        "packageTitle",
+        "duration",
+        "tierId",
+        "tierName",
+        "boardingCity",
+        "travelers",
+        "preferredBatch",
+        "fullName",
+        "phone",
+        "unitPrice",
+        "estimatedTotal",
+        "status",
+        "notes",
+        "whatsappShared",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized consultant account record granting access to view and manage trip inquiries.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the authorized consultant.",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Role label for the admin user.",
+          "enum": ["admin"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin record was created."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/TripInquiry"
+      },
+      "description": "Stores customer trip summary inquiries submitted through the website. Publicly creatable with strict schema validation; readable, updatable, and deletable exclusively by verified admins to protect customer PII."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Stores authorized consultant UIDs that are allowed to access the Inquiries dashboard. Managed only by the bootstrapped primary admin."
+    }
+  }
+}

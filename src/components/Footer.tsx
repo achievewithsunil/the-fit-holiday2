@@ -7,9 +7,10 @@ import {
 
 interface FooterProps {
   onOpenPlanner: () => void;
+  onOpenInquiries: () => void;
 }
 
-export function Footer({ onOpenPlanner }: FooterProps) {
+export function Footer({ onOpenPlanner, onOpenInquiries }: FooterProps) {
   return (
     <footer className="bg-light-primary text-light-on-primary py-10 md:py-14">
       <div className="max-w-6xl mx-auto px-4 md:px-6 flex flex-col gap-6">
@@ -48,7 +49,17 @@ export function Footer({ onOpenPlanner }: FooterProps) {
 
         <div className="pt-4 border-t border-light-primary-container flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px] text-light-on-primary-container">
           <p>© 2027 Thefit Holiday · {BRAND_HANDLE}</p>
-          <p>Departures from Ambikapur · Bilaspur · Raipur</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Departures from Ambikapur · Bilaspur · Raipur</span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={onOpenInquiries}
+              className="underline underline-offset-4 hover:text-light-on-primary cursor-pointer"
+            >
+              Consultant Inquiries
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -3,12 +3,20 @@ import { WHATSAPP_BASE_URL } from '../data/packages';
 interface HeaderProps {
   onNavigateHome: () => void;
   onOpenPlanner: () => void;
-  isDetailView: boolean;
+  onOpenInquiries: () => void;
+  isSubView: boolean;
+  isInquiriesView: boolean;
 }
 
-export function Header({ onNavigateHome, onOpenPlanner, isDetailView }: HeaderProps) {
+export function Header({
+  onNavigateHome,
+  onOpenPlanner,
+  onOpenInquiries,
+  isSubView,
+  isInquiriesView,
+}: HeaderProps) {
   const scrollToSection = (sectionId: string) => {
-    if (isDetailView) {
+    if (isSubView) {
       onNavigateHome();
       setTimeout(() => {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -65,6 +73,15 @@ export function Header({ onNavigateHome, onOpenPlanner, isDetailView }: HeaderPr
             className="hover:text-light-primary hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer py-2"
           >
             Plan Trip
+          </button>
+          <button
+            type="button"
+            onClick={onOpenInquiries}
+            className={`hover:text-light-primary hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer py-2 ${
+              isInquiriesView ? 'text-light-primary underline font-semibold' : ''
+            }`}
+          >
+            Inquiries
           </button>
         </nav>
 

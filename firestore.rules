@@ -1,0 +1,221 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'skujur044@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryAdmin()
+        || (isVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+    // =========================================================================
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'inquiryRef',
+          'packageId',
+          'packageTitle',
+          'duration',
+          'tierId',
+          'tierName',
+          'boardingCity',
+          'travelers',
+          'preferredBatch',
+          'fullName',
+          'phone',
+          'unitPrice',
+          'estimatedTotal',
+          'status',
+          'notes',
+          'whatsappShared',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'inquiryRef',
+          'packageId',
+          'packageTitle',
+          'duration',
+          'tierId',
+          'tierName',
+          'boardingCity',
+          'travelers',
+          'preferredBatch',
+          'fullName',
+          'phone',
+          'unitPrice',
+          'estimatedTotal',
+          'status',
+          'notes',
+          'whatsappShared',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.inquiryRef is string
+        && data.inquiryRef.size() >= 4
+        && data.inquiryRef.size() <= 24
+        && data.inquiryRef.matches('^TFH-[A-Z0-9]{4,12}$')
+        && data.packageId is string
+        && data.packageId.size() <= 32
+        && data.packageId in ['manali', 'ujjain', 'kashmir', 'goa']
+        && data.packageTitle is string
+        && data.packageTitle.size() >= 2
+        && data.packageTitle.size() <= 80
+        && data.duration is string
+        && data.duration.size() >= 2
+        && data.duration.size() <= 24
+        && data.tierId is string
+        && data.tierId.size() <= 16
+        && data.tierId in ['sleeper', '3ac', 'luxury']
+        && data.tierName is string
+        && data.tierName.size() >= 2
+        && data.tierName.size() <= 60
+        && data.boardingCity is string
+        && data.boardingCity.size() <= 32
+        && data.boardingCity in ['Ambikapur', 'Bilaspur', 'Raipur']
+        && data.travelers is int
+        && data.travelers >= 1
+        && data.travelers <= 25
+        && data.preferredBatch is string
+        && data.preferredBatch.size() >= 2
+        && data.preferredBatch.size() <= 60
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 80
+        && data.phone is string
+        && data.phone.size() >= 10
+        && data.phone.size() <= 15
+        && data.phone.matches('^[0-9]{10,15}$')
+        && data.unitPrice is int
+        && data.unitPrice >= 1000
+        && data.unitPrice <= 200000
+        && data.estimatedTotal is int
+        && data.estimatedTotal >= 1000
+        && data.estimatedTotal <= 5000000
+        && data.estimatedTotal == data.unitPrice * data.travelers
+        && data.status is string
+        && data.status.size() <= 16
+        && data.status in ['new', 'contacted', 'confirmed', 'archived']
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.whatsappShared is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 120
+        && data.role is string
+        && data.role.size() <= 16
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection: /inquiries/{inquiryId} (Contains customer PII)
+    // =========================================================================
+    match /inquiries/{inquiryId} {
+      // Strictly Admin-only read/list to protect customer PII (fullName, phone)
+      allow get: if isSignedIn() && isValidId(inquiryId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+
+      // Public visitors may submit a strictly validated new trip inquiry
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().notes == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Action-based update restricted to verified Admins; immutable customer/quote fields preserved
+      allow update: if isSignedIn()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && isAdmin()
+        && (existing().status != 'archived' || isAdmin())
+        && incoming().inquiryRef == existing().inquiryRef
+        && incoming().packageId == existing().packageId
+        && incoming().packageTitle == existing().packageTitle
+        && incoming().duration == existing().duration
+        && incoming().tierId == existing().tierId
+        && incoming().tierName == existing().tierName
+        && incoming().boardingCity == existing().boardingCity
+        && incoming().travelers == existing().travelers
+        && incoming().preferredBatch == existing().preferredBatch
+        && incoming().fullName == existing().fullName
+        && incoming().phone == existing().phone
+        && incoming().unitPrice == existing().unitPrice
+        && incoming().estimatedTotal == existing().estimatedTotal
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Admin follow-up status, notes, or WhatsApp status update
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'whatsappShared', 'updatedAt'])
+        );
+
+      allow delete: if isSignedIn() && isValidId(inquiryId) && isAdmin();
+    }
+
+    // =========================================================================
+    // Collection: /admins/{adminUid}
+    // =========================================================================
+    match /admins/{adminUid} {
+      allow get: if isSignedIn()
+        && isValidId(adminUid)
+        && (isPrimaryAdmin() || (isVerifiedEmail() && request.auth.uid == adminUid));
+      allow list: if isSignedIn() && isPrimaryAdmin();
+      allow create: if isSignedIn()
+        && isValidId(adminUid)
+        && isValidAdminRecord(incoming())
+        && isPrimaryAdmin()
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(adminUid)
+        && isValidAdminRecord(incoming())
+        && isPrimaryAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+      allow delete: if isSignedIn() && isValidId(adminUid) && isPrimaryAdmin();
+    }
+  }
+}

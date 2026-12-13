@@ -2,13 +2,18 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   BoardingCity,
   BOARDING_CITIES,
-  buildWhatsAppLink,
   CONSULTANT_NAME,
   formatINR,
   HOLIDAY_PACKAGES,
   HolidayPackage,
   PackageTier,
 } from '../data/packages';
+import {
+  buildFormattedQueryText,
+  buildOwnerWhatsAppShareUrl,
+  createTripInquiry,
+  INQUIRY_CONSTRAINTS,
+} from '../lib/inquiries';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -17,6 +22,22 @@ interface BookingModalProps {
   initialTierId?: PackageTier['id'];
   initialTravelers?: number;
   onClose: () => void;
+}
+
+interface GeneratedSummary {
+  inquiryRef: string;
+  queryText: string;
+  whatsappUrl: string;
+  packageTitle: string;
+  duration: string;
+  tierName: string;
+  boardingCity: BoardingCity;
+  travelers: number;
+  preferredBatch: string;
+  fullName: string;
+  phone: string;
+  estimatedTotal: number;
+  savedToDatabase: boolean;
 }
 
 export function BookingModal({
@@ -35,18 +56,25 @@ export function BookingModal({
   const [travelers, setTravelers] = useState<number>(initialTravelers);
   const [fullName, setFullName] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
-  const [preferredMonth, setPreferredMonth] = useState<string>('January 2027 Batch');
+  const [preferredMonth, setPreferredMonth] = useState<string>(
+    initialPackage?.nextBatchDate || HOLIDAY_PACKAGES[0].nextBatchDate
+  );
   const [error, setError] = useState<string>('');
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [summary, setSummary] = useState<GeneratedSummary | null>(null);
+  const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
     if (isOpen) {
-      setPackageId(initialPackage?.id || HOLIDAY_PACKAGES[0].id);
+      const targetPkg = initialPackage || HOLIDAY_PACKAGES[0];
+      setPackageId(targetPkg.id);
       setCity(initialCity);
       setTierId(initialTierId);
       setTravelers(initialTravelers);
+      setPreferredMonth(targetPkg.nextBatchDate);
       setError('');
-      setSubmitted(false);
+      setSummary(null);
+      setCopied(false);
     }
   }, [isOpen, initialPackage, initialCity, initialTierId, initialTravelers]);
 
@@ -68,23 +96,112 @@ export function BookingModal({
   const selectedTier =
     selectedPackage.tiers.find((t) => t.id === tierId) || selectedPackage.tiers[0];
   const estimatedTotal = selectedTier.price * travelers;
-
   const cleanPhone = phone.replace(/\D/g, '');
-  const whatsappText = `Hi ${CONSULTANT_NAME}, I would like to book/inquire for:\n• Package: ${selectedPackage.title} (${selectedPackage.duration})\n• Tier: ${selectedTier.name} (${formatINR(selectedTier.price)}/person)\n• Boarding City: ${city}\n• Travelers: ${travelers}\n• Batch: ${preferredMonth}\n• Name: ${fullName.trim() || 'Traveler'}\n• Phone: ${cleanPhone || 'Not provided'}\n• Estimated Total: ${formatINR(estimatedTotal)}`;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handlePackageChange = (nextId: string) => {
+    setPackageId(nextId);
+    const nextPkg = HOLIDAY_PACKAGES.find((p) => p.id === nextId);
+    if (nextPkg) {
+      setPreferredMonth(nextPkg.nextBatchDate);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim()) {
+    const trimmedName = fullName.trim();
+
+    if (trimmedName.length < INQUIRY_CONSTRAINTS.fullNameMin) {
       setError('Please enter your full name.');
       return;
     }
-    if (cleanPhone.length < 10) {
-      setError('Please enter a valid 10-digit mobile number.');
+    if (!INQUIRY_CONSTRAINTS.phonePattern.test(cleanPhone)) {
+      setError('Please enter a valid 10-digit WhatsApp or mobile number.');
       return;
     }
+
     setError('');
-    setSubmitted(true);
+    setIsSaving(true);
+
+    try {
+      const saved = await createTripInquiry({
+        packageId: selectedPackage.id as 'manali' | 'ujjain' | 'kashmir' | 'goa',
+        packageTitle: selectedPackage.title,
+        duration: selectedPackage.duration,
+        tierId: selectedTier.id,
+        tierName: selectedTier.name,
+        boardingCity: city,
+        travelers,
+        preferredBatch: preferredMonth,
+        fullName: trimmedName,
+        phone: cleanPhone,
+        unitPrice: selectedTier.price,
+      });
+
+      const queryText = buildFormattedQueryText({
+        inquiryRef: saved.inquiryRef,
+        packageTitle: selectedPackage.title,
+        duration: selectedPackage.duration,
+        tierName: selectedTier.name,
+        unitPrice: selectedTier.price,
+        boardingCity: city,
+        travelers,
+        preferredBatch: preferredMonth,
+        fullName: saved.fullName,
+        phone: saved.phone,
+        estimatedTotal: saved.estimatedTotal,
+      });
+
+      setSummary({
+        inquiryRef: saved.inquiryRef,
+        queryText,
+        whatsappUrl: buildOwnerWhatsAppShareUrl(queryText),
+        packageTitle: selectedPackage.title,
+        duration: selectedPackage.duration,
+        tierName: selectedTier.name,
+        boardingCity: city,
+        travelers,
+        preferredBatch: preferredMonth,
+        fullName: saved.fullName,
+        phone: saved.phone,
+        estimatedTotal: saved.estimatedTotal,
+        savedToDatabase: true,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (message.includes('Quota exceeded')) {
+        setError('Daily inquiry storage quota reached. You can still share your query directly via WhatsApp.');
+      } else {
+        setError('Could not save your inquiry right now. Please try again or message us directly on WhatsApp.');
+      }
+    } finally {
+      setIsSaving(false);
+    }
   };
+
+  const handleCopySummary = async () => {
+    if (!summary) return;
+    try {
+      await navigator.clipboard.writeText(summary.queryText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const directQueryPreview = buildFormattedQueryText({
+    inquiryRef: 'TFH-DIRECT',
+    packageTitle: selectedPackage.title,
+    duration: selectedPackage.duration,
+    tierName: selectedTier.name,
+    unitPrice: selectedTier.price,
+    boardingCity: city,
+    travelers,
+    preferredBatch: preferredMonth,
+    fullName: fullName.trim() || 'Traveler',
+    phone: cleanPhone || 'Not provided',
+    estimatedTotal,
+  });
 
   return (
     <div
@@ -108,7 +225,7 @@ export function BookingModal({
               Plan Your Trip with {CONSULTANT_NAME}
             </h2>
             <p className="font-body text-xs text-light-on-surface-variant mt-0.5">
-              Customize your batch, city, and train tier for an instant estimate.
+              Generate your saved trip summary query and share it via WhatsApp.
             </p>
           </div>
           <button
@@ -123,29 +240,65 @@ export function BookingModal({
           </button>
         </div>
 
-        {submitted ? (
-          <div className="flex flex-col gap-4 py-2">
-            <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-light-primary font-headline text-base font-semibold">
-                <span className="material-symbols-outlined text-xl" aria-hidden="true">
-                  check_circle
+        {summary ? (
+          <div className="flex flex-col gap-4 py-1">
+            <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-light-primary font-headline text-base font-semibold">
+                  <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                    check_circle
+                  </span>
+                  <span>Trip Summary Saved</span>
+                </div>
+                <span className="font-mono text-xs font-semibold text-light-secondary tabular-nums">
+                  {summary.inquiryRef}
                 </span>
-                <span>Trip Inquiry Ready</span>
               </div>
-              <p className="font-body text-sm text-light-on-surface-variant">
-                Your trip summary for <strong>{selectedPackage.title}</strong> ({travelers}{' '}
-                {travelers === 1 ? 'person' : 'people'} from {city}) is prepared. Tap below to send it directly to {CONSULTANT_NAME} on WhatsApp for seat confirmation.
+
+              <p className="font-body text-xs text-light-on-surface-variant">
+                Your inquiry has been logged for {CONSULTANT_NAME}. Share the query below on WhatsApp for fastest seat confirmation.
               </p>
-              <div className="pt-2 border-t border-light-outline-variant flex items-center justify-between text-sm">
-                <span className="text-light-on-surface-variant">Estimated Total</span>
-                <span className="font-mono font-semibold text-light-primary tabular-nums">
-                  {formatINR(estimatedTotal)}
-                </span>
+
+              {/* Formatted Query Summary Box */}
+              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 text-xs font-body text-light-on-surface flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-light-on-surface-variant">Package</span>
+                  <span className="font-semibold text-right">
+                    {summary.packageTitle} ({summary.duration})
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-light-on-surface-variant">Tier &amp; Travelers</span>
+                  <span className="font-medium text-right">
+                    {summary.tierName} · {summary.travelers}{' '}
+                    {summary.travelers === 1 ? 'Person' : 'People'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-light-on-surface-variant">Boarding &amp; Batch</span>
+                  <span className="font-medium text-right">
+                    {summary.boardingCity} · {summary.preferredBatch}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-light-on-surface-variant">Contact</span>
+                  <span className="font-medium text-right">
+                    {summary.fullName} · {summary.phone}
+                  </span>
+                </div>
+                <div className="pt-2 mt-1 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                  <span className="text-light-on-surface-variant font-medium">
+                    Estimated Total
+                  </span>
+                  <span className="font-mono text-base font-semibold text-light-primary tabular-nums">
+                    {formatINR(summary.estimatedTotal)}
+                  </span>
+                </div>
               </div>
             </div>
 
             <a
-              href={buildWhatsAppLink(whatsappText)}
+              href={summary.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors font-body text-sm font-semibold"
@@ -153,16 +306,29 @@ export function BookingModal({
               <span className="material-symbols-outlined text-base" aria-hidden="true">
                 chat
               </span>
-              <span>Send Summary on WhatsApp</span>
+              <span>Share Query on WhatsApp</span>
             </a>
 
-            <button
-              type="button"
-              onClick={() => setSubmitted(false)}
-              className="w-full min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded border border-light-outline-variant text-sm font-medium text-light-on-surface hover:bg-light-surface-container-low cursor-pointer"
-            >
-              Edit Details
-            </button>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-sm font-medium text-light-primary hover:bg-light-surface-container-low cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  {copied ? 'done' : 'content_copy'}
+                </span>
+                <span>{copied ? 'Copied' : 'Copy Query'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSummary(null)}
+                className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-sm font-medium text-light-on-surface hover:bg-light-surface-container-low cursor-pointer"
+              >
+                New Query
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -177,7 +343,7 @@ export function BookingModal({
               <select
                 id="planner-package"
                 value={packageId}
-                onChange={(e) => setPackageId(e.target.value)}
+                onChange={(e) => handlePackageChange(e.target.value)}
                 className="min-h-[44px] w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-sm text-light-on-surface focus:outline-none focus:border-light-primary"
               >
                 {HOLIDAY_PACKAGES.map((p) => (
@@ -297,6 +463,7 @@ export function BookingModal({
                 <input
                   id="planner-name"
                   type="text"
+                  maxLength={INQUIRY_CONSTRAINTS.fullNameMax}
                   placeholder="e.g. Priya Sharma"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
@@ -315,6 +482,7 @@ export function BookingModal({
                   id="planner-phone"
                   type="tel"
                   inputMode="numeric"
+                  maxLength={15}
                   placeholder="10-digit mobile number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
@@ -348,15 +516,16 @@ export function BookingModal({
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <button
                 type="submit"
-                className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors font-body text-sm font-semibold cursor-pointer"
+                disabled={isSaving}
+                className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 transition-colors font-body text-sm font-semibold cursor-pointer"
               >
-                <span>Generate Trip Summary</span>
+                <span>{isSaving ? 'Saving Query...' : 'Generate Trip Summary'}</span>
               </button>
               <a
-                href={buildWhatsAppLink(whatsappText)}
+                href={buildOwnerWhatsAppShareUrl(directQueryPreview)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors font-body text-sm font-semibold"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors font-body text-sm font-semibold whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">
                   chat

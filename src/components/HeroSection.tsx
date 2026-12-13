@@ -1,4 +1,4 @@
-import { HERO_IMAGE, WHATSAPP_BASE_URL } from '../data/packages';
+import { formatINR, HERO_IMAGE, HOLIDAY_PACKAGES, WHATSAPP_BASE_URL } from '../data/packages';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
@@ -7,6 +7,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenPlanner, onExplorePackages }: HeroSectionProps) {
+  const lowestPrice = Math.min(...HOLIDAY_PACKAGES.map((pkg) => pkg.startingPrice));
+
   return (
     <section className="py-10 md:py-16 px-4 md:px-6 max-w-6xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
@@ -83,7 +85,7 @@ export function HeroSection({ onOpenPlanner, onExplorePackages }: HeroSectionPro
                   From
                 </span>
                 <span className="font-mono text-xl font-semibold text-light-primary tabular-nums">
-                  ₹4,899
+                  {formatINR(lowestPrice)}
                 </span>
               </div>
             </div>
