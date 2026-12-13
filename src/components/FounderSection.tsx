@@ -1,6 +1,7 @@
 import {
   CONSULTANT_NAME,
   CONSULTANT_PHONE_DISPLAY,
+  FOUNDER_IMAGE,
   GROUP_TRAVELERS_IMAGE,
   WHATSAPP_BASE_URL,
 } from '../data/packages';
@@ -40,23 +41,14 @@ export function FounderSection() {
             className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex items-center justify-between gap-4 hover:border-light-outline transition-colors"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div
-                className="w-12 h-12 rounded-full shrink-0 bg-light-primary text-light-on-primary flex items-center justify-center relative overflow-hidden border border-light-primary-container"
-                aria-hidden="true"
-              >
-                <svg
-                  viewBox="0 0 48 48"
-                  className="w-full h-full absolute inset-0 opacity-25"
-                  fill="none"
-                >
-                  <path
-                    d="M0 36L14 22L24 31L34 19L48 34V48H0V36Z"
-                    fill="#C1ECD4"
-                  />
-                </svg>
-                <span className="relative font-headline text-sm font-bold tracking-wide text-light-on-primary">
-                  SK
-                </span>
+              <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-light-outline-variant bg-light-surface-container">
+                <ResilientImage
+                  src={FOUNDER_IMAGE.url}
+                  alt={FOUNDER_IMAGE.alt}
+                  className="w-full h-full object-cover object-top"
+                  fallbackTitle="SK"
+                  iconName="person"
+                />
               </div>
               <div className="flex flex-col min-w-0">
                 <h3 className="font-headline text-base font-semibold text-light-on-surface truncate">

@@ -55,6 +55,11 @@ export const GROUP_TRAVELERS_IMAGE = {
   alt: 'Happy group of travelers celebrating at a snowy Himalayan mountain viewpoint',
 };
 
+export const FOUNDER_IMAGE = {
+  url: '/src/assets/images/founder_sunil_portrait_1797156910313.jpg',
+  alt: 'Sunil Kumar, Founder and Trip Consultant at Thefit Holiday',
+};
+
 export const BOARDING_CITIES: BoardingCity[] = ['Ambikapur', 'Bilaspur', 'Raipur'];
 
 export const HOLIDAY_PACKAGES: HolidayPackage[] = [
