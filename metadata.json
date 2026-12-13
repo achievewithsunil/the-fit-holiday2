@@ -1,0 +1,8 @@
+{
+  "name": "Thefit Holiday",
+  "description": "All-inclusive curated group holiday packages and vacation consulting from Ambikapur, Bilaspur, and Raipur to Manali, Ujjain, Kashmir, and Goa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

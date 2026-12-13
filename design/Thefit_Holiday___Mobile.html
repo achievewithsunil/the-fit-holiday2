@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thefit Holiday — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="853266199aa2db33===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#C1ECD4',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#401B1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-on-surface': '#1C1C19',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#C1ECD4',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#6E3900',
+        'dark-on-secondary-container': '#FFDCC3',
+        'dark-tertiary': '#F5B7B4',
+        'dark-on-tertiary': '#4C2524',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-on-surface': '#E5E2DD',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-light-surface">
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">landscape</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md leading-none" data-design-text-token="title-md">Thefit Holiday</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">@thefit.holiday</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/917987318922" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chat</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Mobile Hero -->
+      <section class="py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-start gap-gutter-md">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container">
+            <span class="inline-block w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Ambikapur to Manali • 12 Jan – 18 Jan</span>
+          </span>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Unforgettable trips, planned from your city.</h1>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            All-inclusive vacation consulting for Manali, Kashmir, and Goa—covering train travel, 3-star stays, daily meals, and sightseeing.
+          </p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xs">
+          <div class="rounded overflow-hidden h-52">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBOCXbsPfhf75X5N8thhYJaje5t7N67ha_f-np6skV12hi11UhK3ExQJ0Q55MI166WtPiO_7q6ai1jDd-NQGAHRAsdrvUsyNnUpfP8xQ5iRAsC6oJDYzqNmM1NTWssgT1JAzFqmRAD1T9wdbmYznWdMN3e3UtL4AszQDzKGCEQJJjDC0NM2Z74p7LQiD1zFLA9O3z4T3k1Fx5plGDlIUOTEMGhJntzYLRngFG1xzUwFjUq4iTORTAd" alt="Snow-capped Himalayan peaks and pine valleys at sunrise" class="w-full h-full object-cover" data-stitch-original-src="85cc2347d803a914===../../images/hero_himalayas.jpg">
+          </div>
+          <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Manali • Ujjain • Kashmir • Goa</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">From Ambikapur, Bilaspur &amp; Raipur</p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">From</span>
+              <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">₹4,899</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="https://wa.me/917987318922" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Plan my trip on WhatsApp</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#packages" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Explore packages</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Mobile Inclusions -->
+      <section class="py-section-mobile px-page-margin-mobile bg-light-surface-container-low border-y border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Everything handled in one package</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Four essentials included in every trip.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">train</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Round-Trip Train</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sleeper &amp; 3AC tickets included.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">hotel</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">3-Star Stays</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verified scenic hotels.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">restaurant</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Meals Included</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Daily breakfast &amp; dinner.</p>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">directions_car</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Rent-a-Car</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Guided sightseeing &amp; cabs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Packages -->
+      <section id="packages" class="py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Curated holiday packages</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Per-person pricing with Sleeper, 3rd AC &amp; Luxury options.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+
+          <!-- Manali -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyl-hSnjngxUBQaihZwJtrrHUOe56-IZoyX9Z7X9hnCAjdM3EnSRJKFsPH7jFFiOlHKIDo_ZsyjhzKSEvCYQBedNV81dpXkRUBZC-SzaM1wepUAeQlXBvtmynsWLDH4QY6FHcaSQl02hIcMsYtGQ3G535JVsiai4HPc671MMKBkAVsN8GS6R581wMrljmlFt5c88c787Zt8keNJJ4VcR1Fs--n4lgNdxjPgp0Nxx4Y6aw_3ao" alt="Snowy Solang Valley in Manali" class="w-full h-full object-cover" data-stitch-original-src="c3c87de074b2dd6c===../../images/pkg_manali.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">12 Jan – 18 Jan</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6N / 7D</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ambikapur to Manali</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Train Ticket • Star Hotel • Rent-a-Car • Sightseeing + B/D</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Package Start</span>
+                  <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">₹7,989</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../manali-mobile/ManaliPackageMobile.html" class="inline-flex items-center justify-center px-gutter-sm py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-lg" data-design-text-token="label-lg">Details</a>
+                  <a href="https://wa.me/917987318922?text=Hi%20Sunil%20Kumar%2C%20I%20want%20details%20for%20the%20Manali%20package" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg" data-design-text-token="label-lg">Book</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ujjain Yatra -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIffdvitXPLHfXwcEQZRqR_8fzWmnbTs3dP9F3542qD4VNgj15ZVuWegpglvjJ64wpsuVfwQMevaMdqvAV_8ugbduCekHcgICUcgpJ4Yk9EbNmFfATdxflmy_BOvOajXU0fHn3FZDUcEadp1mikqgapL_MHEjeJN94nuuKalT7Hc2rIkWf3HSM5oI37LUmCPHEB3kXzvEsVxPBp6LbMj5-3V-1ZP77_yBpcfyRb0pyoWHDdk4" alt="Sacred ghats and temple spires in Ujjain" class="w-full h-full object-cover" data-stitch-original-src="3ded62e6f2e8bd00===../../images/pkg_ujjain.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">1 Jyotirlinga Darshan</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1N / 2D</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ambikapur to Ujjain Yatra</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mahakaleshwar Jyotirlinga • Mahakal Lok • Shipra Aarti</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Package Start</span>
+                  <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">₹4,899</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../ujjain-mobile/UjjainPackageMobile.html" class="inline-flex items-center justify-center px-gutter-sm py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-lg" data-design-text-token="label-lg">Details</a>
+                  <a href="https://wa.me/917987318922?text=Hi%20Sunil%20Kumar%2C%20I%20want%20details%20for%20the%20Ujjain%20Yatra%20package" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg" data-design-text-token="label-lg">Book</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kashmir -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOD4XjFGRzZ4V16CHc5sLeBFE3n4nVNNDbaW7v50HIdOZJAyICrbZeGWQyw-3-hQZQ5WEPhRlZuLmyXYkwHhXVsOeiTO8RiJcyAw0XoJvFXBhJk8MPzZlDbhf8xIsVg-T8-Cm-9-OLk6_6V8pVGfGlO0idRZMzEt1MLMZyl5EP-ujOchmQeyJHeEWLPPP4YIH8rUdy-Q4CnXVEdJorN3kRu29jYX4PyWYN8Q2vb3BlRRZHllv_" alt="Dal Lake and snow peaks in Kashmir" class="w-full h-full object-cover" data-stitch-original-src="3d65f6960f35e568===../../images/pkg_kashmir.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">Girls &amp; Couples • 4 Seats</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">13–19 Jan • 7D/6N</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kashmir Winter Vacation 2027</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Srinagar • Dal Lake • Gulmarg • Sonamarg</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Deluxe / Premium</span>
+                  <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">₹13,899</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../kashmir-mobile/KashmirPackageMobile.html" class="inline-flex items-center justify-center px-gutter-sm py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-lg" data-design-text-token="label-lg">Details</a>
+                  <a href="https://wa.me/917987318922?text=Hi%20Sunil%20Kumar%2C%20I%20want%20details%20for%20the%20Kashmir%20package" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg" data-design-text-token="label-lg">Book</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Goa -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-5Mraur7QYeYb5Mt7ZBU9iErLRvzWAw26vFOb9xYM8D5VJsfnvtMSIAKWZFm8kM9oODxsmoOO1ad9f_hRvieLfrMjD2Z_Xm5AP0Utyg0fvkVxRaO_RhdV-bpkfrlvL8uuYhfIoyUvGhvMei63D7fb-8Fu4L6WOV5X5UFMZWYproBmrkLb_G4He8jzji6Czpm3XUtsvF_Ds2l4b6rkh10QtMMa3mK11aQK1vT868hkXFc" alt="Sunset over Goa beach" class="w-full h-full object-cover" data-stitch-original-src="437cb4bf4bd5572c===../../images/pkg_goa.jpg">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">Coastal Escape</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3N / 4D</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Goa Chalo Beach Getaway</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">North &amp; South Goa • Sunset Beaches • Station Pick-up</p>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">All-inclusive</span>
+                  <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">₹14,999</span>
+                </div>
+                <a href="https://wa.me/917987318922?text=Hi%20Sunil%20Kumar%2C%20I%20want%20details%20for%20the%20Goa%20package" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg" data-design-text-token="label-lg">Book Goa</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Mobile Founder & Group Section -->
+      <section class="py-section-mobile px-page-margin-mobile bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="rounded overflow-hidden border border-light-outline-variant h-48">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs_GO7c2dSKSIrXMHKQ766rh_tlRIdBZ9Yab7zXjfejnm2rF1pV2nz_BbjQoRdzsEU-Zyv5sUFSY7ZDSdsro2U9ZW-8jeP7t8HpUSKKNeXPQufLre4xdBgaXSG2IfYMEmAdOHlZnZWo_KtwaPow_f4CfX6NKaKR10MW5eYwfb47-cuxduVF8HQ2hmXihOvbQclf_ORvQ9xKbB9OAw6hUYUDaIf8PrHmP3wK2WHUDdmWFtjmQRHq0SMfs8" alt="Happy group of travelers on a snowy mountain viewpoint" class="w-full h-full object-cover" data-stitch-original-src="51a836f77f7ccc67===../../images/group_travelers.jpg">
+        </div>
+
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Travel • Experience • Explore • Together</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Join 75+ travelers per batch with end-to-end support from your boarding city to the mountains and back.
+        </p>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs5BVUsCdkqcexsNSFzD5Mvnw66Qdo7L2OF61EuUQQlSJYdkRAH9Co1gFWvqhKL32PJHcf3f1fzla0eCcIia5bkxkmgE1R8sM9geA5rW6Es63VFm7OGjamfgQHBgmkDPjvNOO4JzrRnjShcTpSrQsCDKEexCjyTzKYmGxq6AP-33k6DxbmaO38dYDEOWAICimIM0V_5pV4X0XcWF0US7BkW40fg4JNtQamLysi4HegzQ5ZvDhBx0hdAQ" alt="Sunil Kumar, Founder of Thefit Holiday" class="w-12 h-12 rounded-full object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="c08721d2546a565f===../../images/founder_nilesh.jpg">
+          <div class="flex flex-col">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Managed by Sunil Kumar</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Trip Consultant • +91 7987318922</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-primary text-light-on-primary py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">The World is Waiting.</h2>
+      <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">
+        Message Sunil Kumar on WhatsApp for custom dates, group discounts, and train seat availability.
+      </p>
+      <a href="https://wa.me/917987318922" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-lg">WhatsApp +91 7987318922</span>
+      </a>
+      <p class="font-body text-body-sm text-light-on-primary-container pt-gutter-sm border-t border-light-primary-container" data-design-text-token="body-sm">
+        © 2027 Thefit Holiday • @thefit.holiday
+      </p>
+    </footer>
+
+  </div>
+
+
+</body></html>
